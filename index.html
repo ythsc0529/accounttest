@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Vault</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Account Vault</span>
+            </div>
+            
+            <div class="services-header">
+                <h3>服務列表</h3>
+                <button id="add-service-btn" class="icon-btn" title="新增服務">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+            
+            <ul id="service-list" class="service-list">
+                <!-- Services will be injected here -->
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="current-service-info">
+                    <h2 id="current-service-name">選擇服務</h2>
+                    <span id="account-count" class="badge">0 帳號</span>
+                </div>
+                
+                <div class="actions">
+                    <div class="search-box">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="search-input" placeholder="搜尋帳號名稱...">
+                    </div>
+                    <button id="add-account-btn" class="primary-btn">
+                        <i class="fa-solid fa-plus"></i> 新增帳號
+                    </button>
+                </div>
+            </header>
+
+            <div id="accounts-grid" class="accounts-grid">
+                <!-- Accounts will be injected here -->
+                <div class="empty-state">
+                    <i class="fa-regular fa-folder-open"></i>
+                    <p>請選擇或新增一個服務來開始管理帳號</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <!-- Add Service Modal -->
+        <div id="service-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3>新增服務</h3>
+                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>服務名稱</label>
+                    <input type="text" id="new-service-name" placeholder="例如:你媽的屁眼">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn close-modal">取消</button>
+                <button id="save-service-btn" class="primary-btn">建立</button>
+            </div>
+        </div>
+
+        <div id="account-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3>新增帳號</h3>
+                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="account-id-hidden"> <!-- For editing -->
+                <div class="form-group">
+                    <label>顯示名稱</label>
+                    <input type="text" id="acc-name" placeholder="這個帳號是用來...">
+                </div>
+                <div class="form-group">
+                    <label>帳號</label>
+                    <input type="text" id="acc-username" placeholder="Username">
+                </div>
+                <div class="form-group">
+                    <label>密碼</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="acc-password" placeholder="Password">
+                        <button type="button" id="toggle-password" class="icon-btn-small"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn close-modal">取消</button>
+                <button id="save-account-btn" class="primary-btn">儲存</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">已複製到剪貼簿</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
